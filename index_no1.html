@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>Wasm C-Lang Test</title>
+</head>
+<body>
+    <h1>Docker × Emscripten Wasmテスト</h1>
+    <p>const char* str = "Deniko";とした場合</p>
+
+    <!-- Emscriptenが生成するJSファイルを読み込む -->
+    <script src="pointa_c.js"></script>
+    <script>
+        // Moduleの準備が完了したら実行される
+       /* Module.onRuntimeInitialized = function() {           
+        }*/
+
+    </script>
+</body>
+</html>

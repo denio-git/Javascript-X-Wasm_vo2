@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>WASM Memory & Pointer Test</title>
+</head>
+<body>
+  <h1 id="header_em">Docker × Emscripten Wasmテスト</h1>
+  <script src="upper_c.js"></script>
+  <div id="text_box">
+        名前を入力して下さい。<br>
+        <input type="text" size="50" id = "src_name">
+        <input type="button" id = "add_wasm" value="go wasm !!">
+  </div>
+  <script>
+    const emHeader = document.querySelector('#header_em');
+    const src_Text= document.querySelector('#src_name');
+    const btn_add = document.querySelector('#add_wasm');
+    Module.onRuntimeInitialized = function() {
+      let srcText = "";
+      btn_add.onclick =  () => {
+        srcText = src_Text.value;
+        if (srcText == "") return;
+        // ① WASMのメモリ領域に、文字列の長さ + 1 (ヌル文字分) のメモリを確保する (malloc)
+        const lengthBytes = Module.lengthBytesUTF8(srcText) + 1;
+        const ptr = Module._malloc(lengthBytes); // メモリの先頭アドレス(数値)が返る
+        console.log('js側 確保されたメモリのアドレス(ポインタ):', ptr, "16進数", "0x"+ptr.toString(16));
+        console.log('js側 確保されたメモリ量:',lengthBytes + "バイト");
+        //② JSの文字列を、先ほど確保したWASMのメモリ(ptr)へ書き込む
+        Module.stringToUTF8(srcText, ptr, lengthBytes);
+        // ③ C言語の関数を実行（アドレスを渡す）
+        // ダイレクトに関数の呼び出し: Module._関数名(引数)
+        Module._to_upper(ptr);
+        // ④ C言語によって書き換えられたメモリ領域を、JSの文字列として読み出す
+        const resultText = Module.UTF8ToString(ptr);
+        emHeader.innerHTML =  srcText + "を、すべて大文字に = " + resultText;
+        console.log('変換前の文字列:', srcText);
+        console.log('変換後の文字列:', resultText); 
+      // ⑤ 使い終わったメモリを解放する (free)
+        Module._free(ptr);
+     }
+    }
+  </script>
+</body>
+</html>
