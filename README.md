@@ -20,20 +20,19 @@ JavaScriptとWebAssemblyの組み合わせで、C言語の学習を試みた内�
 ## 📁 ディレクトリ構成
 
 ```text
-.
+├── LICENSE          # MIT
+├── Makefile_no1           # Emscripten ビルド設定(pointa.c)
+├── Makefile_no2           # Emscripten ビルド設定(upper_c)
+├── README.md
 ├── docker compose.yml         # docker のymlファイル
 ├── index_no1.html          # プレビュー画面
 ├── index_no2.html
 ├── pointa.c        # ポインタに文字列を設定しただけのC言語ソースコード
-├── upper_c.c       # 文字列を小文字から大文字に変更するC言語ソースコード
-├── Makefile_no1           # Emscripten ビルド設定(pointa.c)
-├── Makefile_no2           # Emscripten ビルド設定(upper_c)
 ├── pointa_c.js             # Emscripten 生成グルーコード
-├── upper_c.js             # Emscripten 生成グルーコード
 ├── pointa_c.wasm           # コンパイル済み WebAssembly バイナリ
-├── upper_c.wasm           # コンパイル済み WebAssembly バイナリ
-├── LICENSE          # MIT
-└── README.md
+├── upper_c.c       # 文字列を小文字から大文字に変更するC言語ソースコード
+├── upper_c.js             # Emscripten 生成グルーコード
+└── upper_c.wasm           # コンパイル済み WebAssembly バイナリ
 
 ## License
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
